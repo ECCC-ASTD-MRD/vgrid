@@ -51,6 +51,7 @@ add_subdirectory(src/utils utils)
 #add_subdirectory(src/examples examples)
 add_subdirectory(test test)
 install(DIRECTORY python/rpnpy_vgd_impl DESTINATION lib/python FILES_MATCHING PATTERN *.py)
+install(DIRECTORY python/rpnpy_show_levels_utils_impl DESTINATION lib/python FILES_MATCHING PATTERN *.py)
 install(PROGRAMS bin/rpy.show_levels DESTINATION bin)
 
 #----- Generate the config file for the project to be usable via cmake's find_package command
