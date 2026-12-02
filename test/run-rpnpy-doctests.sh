@@ -9,13 +9,7 @@
 # since its 'if __name__ == "__main__"' thing runs the doctests.
 #
 
-
-# TODO(don't use a thing form Phil's files) This package is necessary for all rpnpy subpackages
-. r.load.dot /home/phc001/site7/MIG/ENV/rpnpy/4.3.0
-. ssmuse-sh -x /home/phc001/Repositories/gitlab.science.gc.ca/RPN-SI/librmn-rpnpy/localinstall/
-
-# TODO(Does it make sense to assume the compiler has been loaded, we don't know
-# which one it is)
+. r.load.dot /home/sici000/ords/ci_bootstrap/rpnpy/3.0.0
 
 set -o errexit -o nounset
 if (( $# < 1 )) ; then
