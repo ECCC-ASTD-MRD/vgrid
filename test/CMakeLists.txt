@@ -38,7 +38,12 @@ if (EC_INIT_DONE LESS 2)
       add_test(NAME testutils COMMAND ${BASH_COMMAND} ${CMAKE_SOURCE_DIR}/test/utils/testutilvgrid.sh ${CMAKE_BINARY_DIR}/utils $ENV{ECCI_DATA_DIR}/vgrid/1.9.b3 WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/Testing)
 
       #----- Rpnpy
-      add_test(NAME rpnpy-doctests COMMAND ${CMAKE_SOURCE_DIR}/test/run-rpnpy-doctests.sh ${CMAKE_BINARY_DIR})
+      if(${VGRID_BUILD_SHARED})
+          add_test(NAME rpnpy-doctests COMMAND ${CMAKE_SOURCE_DIR}/test/run-rpnpy-doctests.sh ${CMAKE_BINARY_DIR})
+          add_dependencies(test_execs vgrid-shared)
+      else()
+          message(WARNING "Shared library not built: cannot test module vgd of rpnpy")
+      endif()
 
    endif()
 endif()
